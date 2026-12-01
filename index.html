@@ -133,20 +133,22 @@
 <marquee behavior="alternate" scrollamount="10">
   <img src="ГОГДАН.png">
 </marquee>
+<div id="wrong-calculator">
+  <input id="wc-example" type="text" placeholder="Введите пример">
+  <button id="wc-button" type="button">Посчитать</button>
+  <span id="wc-answer" aria-live="polite"></span>
+</div>
+
+<script>
+  (() => {
+    const button = document.getElementById("wc-button");
+    const answer = document.getElementById("wc-answer");
+
+    button.addEventListener("click", () => {
+      answer.textContent = Math.random() < 0.5 ? "67" : "5-7-8";
+    });
+  })();
+</script>
 
 </body>
 </html>
-
-<a href="http://expert5.neocities.org/" target="_blank"><img src="http://expert5.neocities.org/buttons/expert5banner.gif" alt="expert5"></a>
-
- <input id="example" type="text" placeholder="Введите пример">
-  <button onclick="calculate()">Посчитать</button>
-  <p>Ответ: <span id="answer">—</span></p>
-
-  <script>
-    function calculate() {
-      const answers = ["67", "5-7-8"];
-      const randomIndex = Math.floor(Math.random() * answers.length);
-      document.getElementById("answer").textContent = answers[randomIndex];
-    }
-  </script>
