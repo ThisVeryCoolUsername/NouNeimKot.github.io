@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КАЗИНО 777 — Ноунейм Кот</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #fff8dc;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #682b83, #190d28 65%);
+    }
+    .casino {
+      width: min(100%, 540px);
+      padding: 30px;
+      text-align: center;
+      border: 2px solid #ffcf55;
+      border-radius: 24px;
+      background: #281338;
+      box-shadow: 0 18px 70px #0008;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid #ffd86a;
+      border-radius: 999px;
+      color: #ffd86a;
+      font-size: .8rem;
+      letter-spacing: .08em;
+    }
+    h1 { margin: 18px 0 4px; color: #ffd86a; }
+    .cat { font-size: 68px; margin: 12px; }
+    .reels {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .reel {
+      width: 88px;
+      padding: 16px 0;
+      border-radius: 14px;
+      background: #fff8dc;
+      color: #251332;
+      font-size: 42px;
+    }
+    button {
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 12px;
+      background: #ffcf55;
+      color: #261332;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .stats { margin: 18px 0 8px; }
+    #message { min-height: 1.5em; color: #ffe29a; }
+    .fine-print { margin-top: 22px; color: #c9b9d3; font-size: .82rem; }
+  </style>
+</head>
+<body>
+  <main class="casino">
+    <span class="badge">ШУТОЧНАЯ ДЕМО-ИГРА</span>
+    <h1>КАЗИНО 777</h1>
+    <div>от канала «Ноунейм Кот»</div>
+    <div class="cat" aria-hidden="true">🐈</div>
+
+    <p>Подписки здесь не принимаются — играем только на виртуальные очки.</p>
+
+    <div class="reels" aria-label="Игровые символы">
+      <div class="reel" id="r1">🐾</div>
+      <div class="reel" id="r2">🐟</div>
+      <div class="reel" id="r3">🎲</div>
+    </div>
+
+    <button id="spin">Крутить — 10 очков</button>
+    <div class="stats">Игровые очки: <strong id="score">100</strong></div>
+    <div id="message" role="status">Удачи! Мяу.</div>
+
+    <div class="fine-print">
+      Это развлекательный макет, а не настоящее казино. Нет денег, подписок,
+      регистрации или передачи данных.
+    </div>
+  </main>
+
+  <script>
+    const symbols = ["🐾", "🐟", "🎲", "⭐", "🐈"];
+    let score = 100;
+
+    const button = document.getElementById("spin");
+    const scoreEl = document.getElementById("score");
+    const message = document.getElementById("message");
+
+    button.addEventListener("click", () => {
+      if (score < 10) {
+        message.textContent = "Очки закончились — обнови страницу для новой демо-игры.";
+        button.disabled = true;
+        return;
+      }
+
+      score -= 10;
+      const result = [1, 2, 3].map(() =>
+        symbols[Math.floor(Math.random() * symbols.length)]
+      );
+
+      document.getElementById("r1").textContent = result[0];
+      document.getElementById("r2").textContent = result[1];
+      document.getElementById("r3").textContent = result[2];
+
+      if (result[0] === result[1] && result[1] === result[2]) {
+        score += 30;
+        message.textContent = "Три одинаковых! +30 игровых очков 🐾";
+      } else {
+        message.textContent = "Почти! Попробуй ещё раз.";
+      }
+
+      scoreEl.textContent = score;
+      if (score < 10) button.disabled = true;
+    });
+  </script>
+</body>
+</html>
